@@ -28,3 +28,14 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Create ZIP artifact
+        run: |
+          mkdir -p dist
+          zip dist/application.zip app.js test.js package.json package-lock.json eslint.config.mjs README.md
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: application
+          path: dist/application.zip
